@@ -30,7 +30,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.koadiaccountingservice.ui.components.BrandHeader
+import com.example.koadiaccountingservice.ui.components.KoadiTextFieldShape
 import com.example.koadiaccountingservice.ui.components.PasswordTextField
+import com.example.koadiaccountingservice.ui.components.koadiTextFieldColors
 import kotlinx.coroutines.launch
 
 @Composable
@@ -76,7 +78,8 @@ fun RegisterScreen(
                 supportingText = emailError?.let { { Text(it) } },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                shape = MaterialTheme.shapes.large,
+                colors = koadiTextFieldColors(),
+                shape = KoadiTextFieldShape,
             )
             Spacer(modifier = Modifier.height(12.dp))
             PasswordTextField(

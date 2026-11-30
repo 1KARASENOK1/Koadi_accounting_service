@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,7 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.koadiaccountingservice.ui.components.BrandHeader
+import com.example.koadiaccountingservice.ui.components.KoadiTextFieldShape
 import com.example.koadiaccountingservice.ui.components.PasswordTextField
+import com.example.koadiaccountingservice.ui.components.koadiTextFieldColors
 
 @Composable
 fun LoginScreen(
@@ -78,7 +79,8 @@ fun LoginScreen(
                 label = { Text("Email") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                shape = MaterialTheme.shapes.large,
+                colors = koadiTextFieldColors(),
+                shape = KoadiTextFieldShape,
             )
             Spacer(modifier = Modifier.height(12.dp))
             PasswordTextField(

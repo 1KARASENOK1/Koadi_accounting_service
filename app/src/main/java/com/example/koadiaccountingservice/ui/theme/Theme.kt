@@ -1,8 +1,12 @@
 package com.example.koadiaccountingservice.ui.theme
 
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 
 private val WarehouseColorScheme = lightColorScheme(
@@ -25,9 +29,17 @@ private val WarehouseColorScheme = lightColorScheme(
 fun KoadiAccountingServiceTheme(
     content: @Composable () -> Unit
 ) {
-    MaterialTheme(
-        colorScheme = WarehouseColorScheme,
-        typography = Typography,
-        content = content
-    )
+    val selectionColors = remember {
+        TextSelectionColors(
+            handleColor = WarehouseGreen,
+            backgroundColor = WarehouseGreen.copy(alpha = 0.22f),
+        )
+    }
+    CompositionLocalProvider(LocalTextSelectionColors provides selectionColors) {
+        MaterialTheme(
+            colorScheme = WarehouseColorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

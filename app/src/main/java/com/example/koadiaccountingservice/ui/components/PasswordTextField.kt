@@ -41,6 +41,7 @@ fun PasswordTextField(
         singleLine = true,
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+        colors = koadiTextFieldColors(),
         trailingIcon = {
             IconButton(onClick = { visible = !visible }) {
                 Icon(
@@ -50,6 +51,6 @@ fun PasswordTextField(
                 )
             }
         },
-        shape = MaterialTheme.shapes.large,
+        shape = KoadiTextFieldShape,
     )
 }
