@@ -1,8 +1,6 @@
 package com.example.koadiaccountingservice.ui.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,7 +15,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.koadiaccountingservice.R
-import com.example.koadiaccountingservice.ui.theme.WarehouseBackground
 
 @Composable
 fun BrandHeader(
@@ -25,19 +22,13 @@ fun BrandHeader(
     subtitle: String? = null,
 ) {
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
+        Image(
+            painter = painterResource(R.drawable.ic_brand_icon),
+            contentDescription = "Логотип Учёт работы склада",
             modifier = Modifier
-                .size(56.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(WarehouseBackground),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(R.drawable.ic_warehouse_cube),
-                contentDescription = "Логотип Учёт работы склада",
-                modifier = Modifier.size(52.dp),
-            )
-        }
+                .size(88.dp)
+                .clip(RoundedCornerShape(20.dp)),
+        )
         Text(
             text = "Учёт работы склада",
             style = MaterialTheme.typography.titleLarge,
